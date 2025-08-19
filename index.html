@@ -10,6 +10,7 @@
     <meta name="permissions-policy" content="camera=(), geolocation=()">
 
     <script src="https://cdn.jsdelivr.net/npm/piexifjs@1.6.0/piexif.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
     <script type="module" src="exif.js"></script>
     <script type="module" src="app.js"></script>
     <script>
@@ -25,11 +26,13 @@
     <video id="video" autoplay></video>
     <div class="container">
         <h1>Capture an Image</h1>
-        <button id="captureButton">Capture Image</button>
+        <button id="captureButton" disabled>Capture Image</button>
     </div>
     <dialog id="imageDialog">
         <img id="dialogImage" alt="Captured Image" />
-        <div id="dialogMeta"></div>
+        <div id="dialogLatLong"></div>
+        <div id="dialogDateTime"></div>
+        <div id="dialogQR"></div>
         <button id="dismissDialog">Dismiss</button>
     </dialog>
 </body>

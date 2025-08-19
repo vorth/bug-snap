@@ -1,6 +1,6 @@
 export function addExifToDataUrl(jpegDataUrl, lat, lng, dateStr) {
-    if (!window.piexifjs) {
-        console.error("piexifjs is not loaded.");
+    if (!window.piexif) {
+        console.error("piexif is not loaded.");
         return jpegDataUrl; // fallback: return original image
     }
     const zeroth = {};
@@ -12,8 +12,8 @@ export function addExifToDataUrl(jpegDataUrl, lat, lng, dateStr) {
         GPSLongitudeRef: lng >= 0 ? "E" : "W"
     };
     const exifObj = { "0th": zeroth, "Exif": exif, "GPS": gps };
-    const exifBytes = window.piexifjs.dump(exifObj);
-    return window.piexifjs.insert(exifBytes, jpegDataUrl);
+    const exifBytes = window.piexif.dump(exifObj);
+    return window.piexif.insert(exifBytes, jpegDataUrl);
 }
 
 function toExifGpsCoord(coord) {

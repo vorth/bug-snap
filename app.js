@@ -7,15 +7,24 @@ const imageDialog = document.getElementById('imageDialog');
 const dialogImage = document.getElementById('dialogImage');
 const dialogMeta = document.getElementById('dialogMeta');
 const dismissDialog = document.getElementById('dismissDialog');
+const dialogLatLong = document.getElementById('dialogLatLong');
+const dialogDateTime = document.getElementById('dialogDateTime');
+const dialogQR = document.getElementById('dialogQR');
 
 let videoReady = false;
 video.addEventListener('loadedmetadata', () => {
     videoReady = true;
 });
 
-navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
-  .then(stream => { video.srcObject = stream; })
-  .catch(err => alert("Camera access denied: " + err));
+navigator.mediaDevices.getUserMedia({
+    video: {
+        facingMode: "environment",
+        width: { ideal: 2000 },
+        height: { ideal: 1500 }
+    }
+})
+.then(stream => { video.srcObject = stream; })
+.catch(err => alert("Camera access denied: " + err));
 
 function openDB() {
     return new Promise((resolve, reject) => {
@@ -43,6 +52,28 @@ function storeImage(dataUrl, meta) {
     });
 }
 
+// Disable button initially
+captureButton.disabled = true;
+
+// Wait for jsQR to be loaded
+function checkLibsReady() {
+    if (window.jsQR) {
+        captureButton.disabled = false;
+    }
+}
+
+// Listen for DOMContentLoaded and window load
+document.addEventListener('DOMContentLoaded', checkLibsReady);
+window.addEventListener('load', checkLibsReady);
+
+// Optionally, poll until both libraries are loaded
+const libsInterval = setInterval(() => {
+    if (window.jsQR) {
+        captureButton.disabled = false;
+        clearInterval(libsInterval);
+    }
+}, 100);
+
 captureButton.addEventListener('click', () => {
     if (!videoReady || video.videoWidth === 0 || video.videoHeight === 0) {
         alert("Camera not ready yet. Please wait a moment and try again.");
@@ -56,6 +87,18 @@ captureButton.addEventListener('click', () => {
 
     const jpegData = canvas.toDataURL('image/jpeg', 0.92);
 
+    // QR code recognition
+    let qrResult = "";
+    try {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(imageData.data, canvas.width, canvas.height);
+        if (code) {
+            qrResult = code.data;
+        }
+    } catch (err) {
+        console.warn("QR code scan failed:", err);
+    }
+
     navigator.geolocation.getCurrentPosition(pos => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
@@ -65,21 +108,25 @@ captureButton.addEventListener('click', () => {
         const jpegWithExif = addExifToDataUrl(jpegData, lat, lng, dateStr);
 
         dialogImage.src = jpegWithExif;
-        dialogMeta.textContent = `Lat: ${lat.toFixed(6)}, Long: ${lng.toFixed(6)}\nDate/Time: ${dateStr}`;
+        dialogLatLong.textContent = `LatLong: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        dialogDateTime.textContent = `Date/Time: ${dateStr}`;
+        dialogQR.textContent = qrResult ? `QR Code: ${qrResult}` : "";
         imageDialog.showModal();
 
         // Store image in IndexedDB
-        storeImage(jpegWithExif, { lat, lng, dateStr }).catch(err => {
+        storeImage(jpegWithExif, { lat, lng, dateStr, qrResult }).catch(err => {
             console.error("Failed to store image:", err);
         });
     }, err => {
         alert("Geolocation failed: " + err.message);
         dialogImage.src = jpegData;
-        dialogMeta.textContent = `Location unavailable\nDate/Time: ${new Date().toISOString()}`;
+        dialogLatLong.textContent = `Location unavailable`;
+        dialogDateTime.textContent = `Date/Time: ${new Date().toISOString()}`;
+        dialogQR.textContent = qrResult ? `QR Code: ${qrResult}` : "";
         imageDialog.showModal();
 
         // Store image in IndexedDB (without location)
-        storeImage(jpegData, { error: err.message, dateStr: new Date().toISOString() }).catch(err => {
+        storeImage(jpegData, { error: err.message, dateStr: new Date().toISOString(), qrResult }).catch(err => {
             console.error("Failed to store image:", err);
         });
     });
@@ -88,3 +135,4 @@ captureButton.addEventListener('click', () => {
 dismissDialog.addEventListener('click', () => {
     imageDialog.close();
 });
+
