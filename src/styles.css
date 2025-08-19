@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+}
+
+.container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background: none; /* transparent overlay */
+    padding: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    color: white;
+    background-color: #007bff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+img {
+    margin-top: 20px;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+}
+
+canvas#canvas {
+    display: none;
+}
+
+video#video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+dialog#imageDialog {
+    max-width: 90vw;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+#dialogImage {
+    max-width: 100%;
+    border-radius: 5px;
+    border: 2px solid #007bff;
+    margin-bottom: 12px;
+}
+
+#dialogMeta {
+    margin-bottom: 16px;
+    font-size: 1rem;
+    color: #333;
+}
+
+#dismissDialog {
+    padding: 10px 24px;
+    font-size: 16px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

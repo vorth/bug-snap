@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Capture App</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/piexifjs@1.6.0/piexif.min.js"></script>
+    <script type="module" src="exif.js"></script>
+    <script type="module" src="app.js"></script>
+<body>
+    <canvas id="canvas"></canvas>
+    <video id="video" autoplay></video>
+    <div class="container">
+        <h1>Capture an Image</h1>
+        <button id="captureButton">Capture Image</button>
+    </div>
+    <dialog id="imageDialog">
+        <img id="dialogImage" alt="Captured Image" />
+        <div id="dialogMeta"></div>
+        <button id="dismissDialog">Dismiss</button>
+    </dialog>
+</body>
+</html>
