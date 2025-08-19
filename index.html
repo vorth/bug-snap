@@ -3,12 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Camera Capture App</title>
+    <title>BugSnap</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007bff">
 
     <script src="https://cdn.jsdelivr.net/npm/piexifjs@1.6.0/piexif.min.js"></script>
     <script type="module" src="exif.js"></script>
     <script type="module" src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js");
+        });
+      }
+    </script>
+</head>
 <body>
     <canvas id="canvas"></canvas>
     <video id="video" autoplay></video>

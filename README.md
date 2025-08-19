@@ -1,7 +1,7 @@
-# bug-snap app
+# BugSnap
 
 ## Overview
-The bug-snap app is a simple web application that allows users to capture images using their device's camera. The app adds EXIF metadata to the captured images, including the current date and time, as well as the user's geographical location (latitude and longitude).
+BugSnap is a simple web application that allows users to capture images using their device's camera. The app adds EXIF metadata to the captured images, including the current date and time, as well as the user's geographical location (latitude and longitude).
 
 ## Features
 - Capture images directly from the camera.
@@ -20,12 +20,12 @@ bug-snap
 ```
 
 ## Getting Started
-To run the bug-snap app, follow these steps:
+To run BugSnap, follow these steps:
 
 1. **Clone the repository**:
    ```
    git clone <repository-url>
-   cd camera-capture-app
+   cd bug-snap
    ```
 
 2. **Open the app**:
