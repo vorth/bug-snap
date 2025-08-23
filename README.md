@@ -3,10 +3,17 @@
 ## Overview
 BugSnap is a simple web application that allows users to capture images using their device's camera. The app adds EXIF metadata to the captured images, including the current date and time, as well as the user's geographical location (latitude and longitude).
 
+This app was largely vibe-coded with GitHub Copilot using GPT 4.1.
+
 ## Features
 - Capture images directly from the camera.
 - Automatically add EXIF metadata to images.
 - Optimized for mobile devices.
+
+## Dependencies
+
+- [Piexifjs](https://github.com/hMatoba/piexifjs)
+- [jsQR](https://github.com/cozmo/jsQR)
 
 ## File Structure
 ```

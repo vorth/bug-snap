@@ -4,12 +4,14 @@ export function addExifToDataUrl(jpegDataUrl, lat, lng, dateStr) {
         return jpegDataUrl; // fallback: return original image
     }
     const zeroth = {};
-    const exif = { "DateTimeOriginal": dateStr };
+    const exif = {
+      [window.piexif.ExifIFD.DateTimeOriginal] : dateStr,
+    };
     const gps = {
-        GPSLatitude: toExifGpsCoord(lat),
-        GPSLatitudeRef: lat >= 0 ? "N" : "S",
-        GPSLongitude: toExifGpsCoord(lng),
-        GPSLongitudeRef: lng >= 0 ? "E" : "W"
+      [window.piexif.GPSIFD.GPSLatitude]     : toExifGpsCoord(lat),
+      [window.piexif.GPSIFD.GPSLatitudeRef]  : lat >= 0 ? "N" : "S",
+      [window.piexif.GPSIFD.GPSLongitude]    : toExifGpsCoord(lng),
+      [window.piexif.GPSIFD.GPSLongitudeRef] : lng >= 0 ? "E" : "W"
     };
     const exifObj = { "0th": zeroth, "Exif": exif, "GPS": gps };
     const exifBytes = window.piexif.dump(exifObj);
